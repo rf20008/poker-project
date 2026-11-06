@@ -7,8 +7,9 @@ import hand
 import card
 from card import Card, Suit, 
 
+from typing import Iterable
 import itertools
-
+import random
 
 class Deck:
     cards: list[Card]
@@ -32,5 +33,7 @@ class Deck:
         for card_list in itertools.combinations(self.cards, hand_size):
             yield Hand(card_list)
 
-    def get_random_hands(self, hand_size=5, num_hands = 1000) -> Iterable[Hand]:
-        raise NotImplementedError("Must implement code")
+    def get_random_hands(self, hand_size=5, num_hands = 1000) -> list[Hand]:
+        all_hands = list(itertools.combinations(self.cards, hand_size))
+        random.shuffle(all_hands)
+        return all_hands[:num_hands]
