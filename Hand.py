@@ -4,6 +4,7 @@ By @ay136416
 Written on November 6, 2026
 """
 
+from card import Card
 import Card
 class Hand:
     cards: list[Card]
@@ -76,7 +77,7 @@ class Hand:
     def __eq__(self, other):
         return self.cards == other.cards
     
-    
+
             
 
             
