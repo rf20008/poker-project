@@ -34,4 +34,9 @@ class Card:
         self.rank = rank
     
     # You can add methods here as needed
+    def __str__(self) -> str:
+        '''outputs the Card'''
+        return f'This is a {self.rank.name} of {self.suit.name}'
     
+four_c = Card(Suit.CLUB, Rank.FOUR)
+print(four_c)
