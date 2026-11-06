@@ -5,7 +5,7 @@ Written on November 6, 2026
 """
 
 from card import Card
-import Card
+
 class Hand:
     cards: list[Card]
     def __init__(self, cards: list[Card]):

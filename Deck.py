@@ -5,7 +5,7 @@ On November 6, 2026"""
 
 import hand
 import card
-from card import Card, Suit, 
+from card import Card, Suit
 
 from typing import Iterable
 import itertools
