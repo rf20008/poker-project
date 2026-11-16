@@ -13,8 +13,8 @@ def get_best_value_hand(
 ) -> hand.Hand:
     best_hand: hand.Hand = hand.Hand(cards=player_hand.cards)
     best_hand_value: float = best_hand.value()
-    for remaining_cards in itertools.combinations(community_hands, r=total_hand_size - len(player_hand)):
-        test_hand: hand.Hand = Hand(cards=player_hand.cards + remaining_cards)
+    for remaining_cards in itertools.combinations(community_hands+player_hand.cards, r=total_hand_size):
+        test_hand: hand.Hand = Hand(cards=remaining_cards)
         hand_val: float = test_hand.value()
         if hand_val > best_hand_value:
             best_hand = test_hand
