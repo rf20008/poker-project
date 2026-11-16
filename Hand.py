@@ -4,7 +4,7 @@ By @ay136416
 Written on November 6, 2026
 """
 
-from card import Card
+from card import Card, Rank
 
 HAND_SIZE = 5
 class Hand:
@@ -15,17 +15,24 @@ class Hand:
     
     def is_royal_flush(self) -> bool:
         """Return whether this hand is a royal flush"""
-        return self._is_all_of_same_suit() and self.is_straight_flush()
+        return self._is_all_of_same_suit() and self.is_straight_flush() and self._get_highest_value_rank == Rank.ACE
     
     def _is_all_of_same_suit(self) -> bool:
         """Return whether all cards in this hand are of the same suit"""
         if len(self.cards) == 0:
             return True # vacuously true, there are no cards in this hand
         
-        return all(card.suit == self.cards[0].suit)
-        
+        return all(card.suit == self.cards[0].suit for card in self.cards)
+    
+    def _get_highest_value_rank(self) -> Rank:
+        """Get the rank of the card with the highest rank (assuming ace-high)"""
+        return max(card.rank for card in self.cards)
+
     def is_straight_flush(self) -> bool:
         """Return whether the hand is a straight flush"""
+
+        # get highest value card
+
         raise NotImplementedError("This method is not implemented yet")
     
     def is_four_of_a_kind(self) -> bool:
@@ -73,7 +80,7 @@ class Hand:
         return self.value() > other.value()
     
     def __lt__(self, other):
-        """Return whether self<other, that is, whether self is beaten other"""
+        """Return whether self<other, that is, whether self is beaten by other"""
         return self.value() < other.value()
 
     def __ge__(self, other):
