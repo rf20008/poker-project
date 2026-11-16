@@ -55,7 +55,7 @@ class Hand:
     
     def is_flush(self) -> bool:
         """Return whether the hand is a flush"""
-        raise NotImplementedError("This method is not implemented yet")
+        return self._is_all_of_same_suit()
     
     def is_straight(self) -> bool:
         """Return whether the hand is a straight"""
@@ -93,6 +93,8 @@ class Hand:
         for all hands H that are beaten by R, H.value()>R, 
         and for all hands H that tie with R, H.value() == R,
         and for all hands H that lose to R, H.value()<R"""
+
+
         raise NotImplementedError("This method is not implemented yet")
     
     def __gt__(self, other):
