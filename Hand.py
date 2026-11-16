@@ -7,6 +7,7 @@ Written on November 6, 2026
 from card import Card, Rank
 
 HAND_SIZE = 5
+FLUSH_SIZE = HAND_SIZE
 class Hand:
     cards: list[Card]
     def __init__(self, cards: list[Card]):
@@ -15,7 +16,7 @@ class Hand:
     
     def is_royal_flush(self) -> bool:
         """Return whether this hand is a royal flush"""
-        return self._is_all_of_same_suit() and self.is_straight_flush() and self._get_highest_value_rank == Rank.ACE
+        return self.is_straight_flush() and self._get_highest_rank() == Rank.ACE
     
     def _is_all_of_same_suit(self) -> bool:
         """Return whether all cards in this hand are of the same suit"""
@@ -24,20 +25,29 @@ class Hand:
         
         return all(card.suit == self.cards[0].suit for card in self.cards)
     
-    def _get_highest_value_rank(self) -> Rank:
+    def _get_highest_rank(self) -> Rank:
         """Get the rank of the card with the highest rank (assuming ace-high)"""
         return max(card.rank for card in self.cards)
-
+    
+    def _count_cards_of_rank(self, rank: Rank) -> int:
+        """Get the number of cards with rank `rank` in the hand"""
+        return sum(1 for c in self.cards if c.rank == rank )
+        
     def is_straight_flush(self) -> bool:
         """Return whether the hand is a straight flush"""
+        return self.is_straight() and self.is_flush()
 
-        # get highest value card
 
-        raise NotImplementedError("This method is not implemented yet")
+        #raise NotImplementedError("This method is not implemented yet")
     
     def is_four_of_a_kind(self) -> bool:
         """Return whether the hand is a four of a kind"""
-        raise NotImplementedError("This method is not implemented yet")
+
+        # does any rank appear at least 4 times?
+        for rank in Rank:
+            if self._count_cards_of_rank(rank) >= 4:
+                return True
+        return False
 
     def is_full_house(self) -> bool:
         """Return whether the hand is a ful house"""
@@ -49,7 +59,17 @@ class Hand:
     
     def is_straight(self) -> bool:
         """Return whether the hand is a straight"""
-        raise NotImplementedError("This method is not implemented yet")
+        # get the highest rank
+        highest_rank: Rank = self._get_highest_rank()
+        highest_rank_val: int = highest_rank.value
+
+        # determine which ranks are needed
+        ranks_values_needed = [highest_rank, highest_rank_val-1, highest_rank_val-2, highest_rank_val-3, highest_rank_val-4]
+        ranks_needed = [Rank(value) for value in ranks_values_needed]
+
+        # determine whether all ranks are present
+        return set(card.rank for card in self.cards) == set(ranks_needed) and len(rank_needed) == len(self.cards)
+        
 
     def is_three_of_a_kind(self) -> bool:
         """Return whether this hand is a three of kind"""
