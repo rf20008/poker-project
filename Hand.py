@@ -6,6 +6,7 @@ Written on November 6, 2026
 
 from card import Card
 
+HAND_SIZE = 5
 class Hand:
     cards: list[Card]
     def __init__(self, cards: list[Card]):
@@ -14,8 +15,15 @@ class Hand:
     
     def is_royal_flush(self) -> bool:
         """Return whether this hand is a royal flush"""
-        raise NotImplementedError("This method is not implemented yet")
+        return self._is_all_of_same_suit() and self.is_straight_flush()
     
+    def _is_all_of_same_suit(self) -> bool:
+        """Return whether all cards in this hand are of the same suit"""
+        if len(self.cards) == 0:
+            return True # vacuously true, there are no cards in this hand
+        
+        return all(card.suit == self.cards[0].suit)
+        
     def is_straight_flush(self) -> bool:
         """Return whether the hand is a straight flush"""
         raise NotImplementedError("This method is not implemented yet")
@@ -77,7 +85,9 @@ class Hand:
     def __eq__(self, other):
         return self.cards == other.cards
     
-
+    def __len__(self):
+        """Return how many cards there are in this hand"""
+        return len(self.cards)
             
 
             
