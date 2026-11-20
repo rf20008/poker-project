@@ -51,7 +51,16 @@ class Hand:
 
     def is_full_house(self) -> bool:
         """Return whether the hand is a ful house"""
-        raise NotImplementedError("This method is not implemented yet")
+        # determine whether 3 of one hand + 2 of another
+        has_three_of_one_kind: bool = False
+        has_two_of_another_kind: bool = False
+
+        for rank in Rank:
+            if self._count_cards_of_rank(rank)==3:
+                has_three_of_one_kind = True
+            if self._count_cards_of_rank(rank)==2:
+                has_two_of_another_kind = True
+        return has_three_of_one_kind and has_two_of_another_kind
     
     def is_flush(self) -> bool:
         """Return whether the hand is a flush"""
@@ -73,6 +82,7 @@ class Hand:
 
     def is_three_of_a_kind(self) -> bool:
         """Return whether this hand is a three of kind"""
+        
         raise NotImplementedError("This method is not implemented yet")
     
     def is_two_pairs(self)->bool:
