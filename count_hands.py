@@ -8,7 +8,24 @@ import tqdm
 import collections
 import itertools
 import math
+TEST_HAND = hand.Hand(cards=[
+    card.Card(card.Suit.CLUB, card.Rank.ACE),
+    card.Card(card.Suit.CLUB, card.Rank.TWO),
+    card.Card(card.Suit.CLUB, card.Rank.THREE),
+    card.Card(card.Suit.CLUB, card.Rank.FOUR),
+    card.Card(card.Suit.CLUB, card.Rank.FIVE),
+])
 
+print(TEST_HAND.is_straight())
+TEST_HAND = hand.Hand(cards=[
+    card.Card(card.Suit.CLUB, card.Rank.ACE),
+    card.Card(card.Suit.CLUB, card.Rank.KING),
+    card.Card(card.Suit.CLUB, card.Rank.QUEEN),
+    card.Card(card.Suit.CLUB, card.Rank.JACK),
+    card.Card(card.Suit.DIAMOND, card.Rank.TEN),
+])
+
+print(TEST_HAND.is_straight())
 def count_hands(cards: deck.Deck, card_functions: list[str], hand_size = 5) -> collections.Counter:
     """A Function that counts the number of hands of each type"""
     hand_counter: collections.Counter = collections.Counter()
