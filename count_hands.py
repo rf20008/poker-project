@@ -3,19 +3,23 @@ import deck
 import get_best_hand
 import hand
 
+import tqdm
+
 import collections
 import itertools
+import math
 
 def count_hands(cards: deck.Deck, card_functions: list[str], hand_size = 5) -> collections.Counter:
     """A Function that counts the number of hands of each type"""
-    hand_counter = collections.Counter()
+    hand_counter: collections.Counter = collections.Counter()
+    num_hands: int = math.comb(len(cards.cards), hand_size)
+    bar: tqdm.tqdm = tqdm.tqdm(total=num_hands)
     for possible_hand_cards in itertools.combinations(cards.cards, r=hand_size):
-        considered_hand = hand.Hand(possible_hand_cards)
-        for funcname in card_functions:
-            hand_allowed_func = getattr(considered_hand, funcname)
-            hand_allowed = hand_allowed_func()
-            if hand_allowed:
-                hand_counter[funcname] += 1
+
+        considered_hand: hand.Hand = hand.Hand(possible_hand_cards)
+        hand_type: str = considered_hand.get_hand_type()
+        hand_counter[hand_type] += 1
+        bar.update(1)
     return hand_counter
 
 HAND_FUNCS = [

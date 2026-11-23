@@ -5,6 +5,7 @@ Written on November 6, 2026
 """
 
 from card import Card, Rank
+import collections
 
 HAND_SIZE = 5
 FLUSH_SIZE = HAND_SIZE
@@ -18,6 +19,12 @@ class Hand:
         """Return whether this hand is a royal flush"""
         return self.is_straight_flush() and self._get_highest_rank() == Rank.ACE
     
+    def _get_rank_ctr(self) -> bool:
+        rank_ctr = collections.Counter()
+        for card in self.cards:
+            rank_ctr[card.rank] += 1
+        return rank_ctr
+
     def _is_all_of_same_suit(self) -> bool:
         """Return whether all cards in this hand are of the same suit"""
         if len(self.cards) == 0:
@@ -70,8 +77,10 @@ class Hand:
         """Return whether the hand is a straight"""
         # get the highest rank
         highest_rank: Rank = self._get_highest_rank()
+        if highest_rank <= Rank.FIVE:
+            return False
         highest_rank_val: int = highest_rank.value
-
+    
         # determine which ranks are needed
         ranks_values_needed = [highest_rank, highest_rank_val-1, highest_rank_val-2, highest_rank_val-3, highest_rank_val-4]
         ranks_needed = [Rank(value) for value in ranks_values_needed]
@@ -82,21 +91,45 @@ class Hand:
 
     def is_three_of_a_kind(self) -> bool:
         """Return whether this hand is a three of kind"""
-        
-        raise NotImplementedError("This method is not implemented yet")
+        has_three_of_one_kind: bool = False
+        for rank in Rank:
+            if self._count_cards_of_rank(rank)==3:
+                return True
+        return False
     
     def is_two_pairs(self)->bool:
         """Returns whether this card is two pairs"""
-        raise NotImplementedError("This method is not implemented yet")
+        return sorted(self._get_rank_ctr().values()) == [1,2,2]
             
     def is_one_pair(self) -> bool:
         """Returns whether this is one hand"""
+        return sorted(self._get_rank_ctr().values()) == [1,1,1,2]
         raise NotImplementedError("This method is not implemented yet")
     
     def is_high_card(self) -> bool:
         """Return whether this is a high card"""
-        raise NotImplementedError("This method is not implemented yet")
-
+        return sorted(self._get_rank_ctr()) == [1,1,1,1,1]
+    def get_hand_type(self) -> str:
+        if self.is_royal_flush():
+            return "royal flush"
+        elif self.is_straight_flush():
+            return "straight flush"
+        elif self.is_four_of_a_kind():
+            return "four of a kind"
+        elif self.is_full_house():
+            return "Full House"
+        elif self.is_flush():
+            return "Flush"
+        elif self.is_straight():
+            return "Straight"
+        elif self.is_three_of_a_kind():
+            return "Three of a kind"
+        elif self.is_two_pairs():
+            return "Two pairs"
+        elif self.is_one_pair():
+            return "One pair"
+        else:
+            return "High card"
     def value(self) -> float:
         """Return the value of this hand. 
         This should return a number R, such that 
