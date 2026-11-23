@@ -77,7 +77,7 @@ class Hand:
         ranks_needed = [Rank(value) for value in ranks_values_needed]
 
         # determine whether all ranks are present
-        return set(card.rank for card in self.cards) == set(ranks_needed) and len(rank_needed) == len(self.cards)
+        return set(card.rank for card in self.cards) == set(ranks_needed) and len(ranks_needed) == len(self.cards)
         
 
     def is_three_of_a_kind(self) -> bool:
