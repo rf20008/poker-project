@@ -11,6 +11,8 @@ inline constexpr std::string_view SUIT_NAMES[4] = {
 inline constexpr std::string_view RANK_NAMES[15] = {
     "-", "-", "TWO", "THREE", "FOUR", "FIVE", "SIX", "SEVEN", "EIGHT", "NINE", "TEN", "JACK", "QUEEN", "KING", "ACE"
 };
+inline constexpr NUM_RANKS = 13;
+inline constexpr NUM_SUITS = 4;
 enum class Suit : int{
     CLUB = 0,
     DIAMOND = 1,
