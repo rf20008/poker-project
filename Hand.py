@@ -19,8 +19,10 @@ FIVE_STRAIGHT = sorted([
 ])
 class Hand:
     cards: list[Card]
-    def __init__(self, cards: list[Card]):
+    def __init__(self, cards: list[Card] | None = None):
         """Create a Hand Object"""
+        if cards is None: # we want to avoid mutating default arguments
+            cards = list() # create an empty hand
         self.cards = cards
     
     def is_royal_flush(self) -> bool:
