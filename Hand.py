@@ -190,7 +190,7 @@ class Hand:
         return self.value() >= other.value()
     
     def __le__(self, other):
-        return self.equal() <= other.value()
+        return self.value() <= other.value()
     
     def __eq__(self, other):
         return self.cards == other.cards
