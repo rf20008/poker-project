@@ -15,10 +15,10 @@ def get_best_value_hand(
 
     best_hand_value: float = float('-inf')
     if len(best_hand) > 0:
-        best_hand_value= best_hand.value()
+        best_hand_value= best_hand.fast_value()
     for remaining_cards in itertools.combinations(community_hands+player_hand.cards, r=total_hand_size):
         test_hand: hand.Hand = hand.Hand(cards=remaining_cards)
-        hand_val: float = test_hand.value()
+        hand_val: float = test_hand.fast_value()
         if hand_val > best_hand_value:
             best_hand = test_hand
             best_hand_value = hand_val

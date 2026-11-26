@@ -30,16 +30,15 @@ def count_hands(cards: deck.Deck, card_functions: list[str], hand_size = 5, comm
     """A Function that counts the number of hands of each type"""
     hand_counter: collections.Counter = collections.Counter()
     num_hands: int = math.comb(len(cards.cards), community_size)
-    bar: tqdm.tqdm = tqdm.tqdm(total=num_hands)
+    bar: tqdm.tqdm = tqdm.tqdm(total=num_hands, mininterval=0.5)
     total = 0
     for possible_hand_cards in itertools.combinations(cards.cards, r=community_size):
-        considered_hand: hand.Hand = hand.Hand(possible_hand_cards)
         best_hand: hand.Hand = get_best_hand.get_best_value_hand(community_hands=list(possible_hand_cards), player_hand = hand.Hand(), total_hand_size=5)
-        hand_type: str = best_hand.get_hand_type()
+        hand_type: str = best_hand.fast_get_hand_type()
         hand_counter[hand_type] += 1
         bar.update(1)
         total += 1
-        if total % 10000 == 0:
+        if total % 100000 == 0:
             print(hand_counter)
 
     return hand_counter

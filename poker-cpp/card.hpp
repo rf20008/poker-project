@@ -1,11 +1,14 @@
 // We need to rewrite the counting logic in C++, because counting community cards is too hard
+#pragma once
+#ifndef POKER_CPP_CARD
+#define POKER_CPP_CARD
+#include <string_view>
 #include <string>
-
-std::string SUIT_NAMES[4 ]= {
+inline constexpr std::string_view SUIT_NAMES[4] = {
     "CLUB", "DIAMOND", "HEART", "SPADE"
 };
 
-std::string RANK_NAMES[15] = {
+inline constexpr std::string_view RANK_NAMES[15] = {
     "-", "-", "TWO", "THREE", "FOUR", "FIVE", "SIX", "SEVEN", "EIGHT", "NINE", "TEN", "JACK", "QUEEN", "KING", "ACE"
 };
 enum class Suit : int{
@@ -36,6 +39,13 @@ struct Card {
     Rank rank;
     Card(Suit suit, Rank rank) : suit(suit), rank(rank) {}
     std::string to_string() const {
-        return std::string("This is a ") + RANK_NAMES[static_cast<int>(rank)] + " of " + SUIT_NAMES[static_cast<int>(suit)]+" .";
+        const auto rank_idx = static_cast<int>(rank);
+        const auto suit_idx = static_cast<int>(suit);
+        return std::string("This is a ") +
+               std::string(RANK_NAMES[rank_idx]) +
+               " of " +
+               std::string(SUIT_NAMES[suit_idx]) +
+               " .";
     }
-};WHy i
+};
+#endif

@@ -34,7 +34,7 @@ def count_hands(cards: deck.Deck, card_functions: list[str], hand_size = 5) -> c
     for possible_hand_cards in itertools.combinations(cards.cards, r=hand_size):
 
         considered_hand: hand.Hand = hand.Hand(possible_hand_cards)
-        hand_type: str = considered_hand.get_hand_type()
+        hand_type: str = considered_hand.fast_get_hand_type()
         hand_counter[hand_type] += 1
         bar.update(1)
     return hand_counter

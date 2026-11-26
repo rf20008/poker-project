@@ -129,7 +129,61 @@ class Hand:
     def is_high_card(self) -> bool:
         """Return whether this is a high card"""
         return sorted(self._get_rank_ctr()) == [1,1,1,1,1]
+    def _evaluate_summary(self) -> tuple[int, str]:
+        """Return (rank_score, hand_name) in a single pass over self.cards.
+        Written by Google Gemini"""
+        if not self.cards:
+            return 0, "High card"
+
+        counts: dict[Rank, int] = {}
+        is_flush = True
+        first_suit = self.cards[0].suit
+
+        for card in self.cards:
+            counts[card.rank] = counts.get(card.rank, 0) + 1
+            if card.suit != first_suit:
+                is_flush = False
+
+        freq_pattern = sorted(counts.values(), reverse=True)
+        unique_vals = sorted(rank.value for rank in counts)
+
+        is_straight = False
+        is_broadway = False
+
+        if len(unique_vals) == HAND_SIZE:
+            # Standard 5-card straight (consecutive values)
+            if unique_vals[-1] - unique_vals[0] == HAND_SIZE - 1:
+                is_straight = True
+                is_broadway = unique_vals[-1] == Rank.ACE.value
+            # Wheel straight: A-2-3-4-5
+            elif set(unique_vals) == FIVE_STRAIGHT:
+                is_straight = True
+
+        if is_flush and is_straight and is_broadway:
+            return 9, "royal flush"
+        if is_flush and is_straight:
+            return 8, "straight flush"
+        if freq_pattern[0] == 4:
+            return 7, "four of a kind"
+        if freq_pattern == [3, 2]:
+            return 6, "Full House"
+        if is_flush:
+            return 5, "Flush"
+        if is_straight:
+            return 4, "Straight"
+        if freq_pattern[0] == 3:
+            return 3, "Three of a kind"
+        if freq_pattern == [2, 2, 1]:
+            return 2, "Two pairs"
+        if freq_pattern[0] == 2:
+            return 1, "One pair"
+        return 0, "High card"
+    def fast_get_hand_type(self) -> str:
+        return self._evaluate_summary()[1]
+    def fast_value(self) -> str:
+        return self._evaluate_summary()[0]
     def get_hand_type(self) -> str:
+        
         if self.is_royal_flush():
             return "royal flush"
         elif self.is_straight_flush():
