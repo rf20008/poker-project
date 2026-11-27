@@ -36,7 +36,7 @@ struct Hand {
             std::vector<Rank> unique_vals = getUniqueRanks();
             if (unique_vals.size() != HAND_SIZE) return false;
             if (static_cast<int>(highestRank) - static_cast<int>(lowestRank) == HAND_SIZE-1) return true;
-            return true;
+            return is_wheel_straight();
 
         }
         bool is_flush() const {
@@ -86,8 +86,8 @@ struct Hand {
         }
 
     public:
-        Hand() : cards(std::vector<Card>(0)) {}
-        Hand(std::vector<Card> cards) : cards(cards), highestRank(Rank::TWO), lowestRank(Rank::ACE) {
+        Hand() : Hand(std::vector<Card>(0)) {}
+        Hand(std::vector<Card> cards) : cards(cards), highestRank(Rank::TWO), rankCounter({}), lowestRank(Rank::ACE) {
             for (Card card : cards) {
                 highestRank = std::max(card.rank, highestRank);
                 lowestRank = std::min(card.rank, lowestRank);

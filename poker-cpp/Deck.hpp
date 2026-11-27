@@ -21,6 +21,7 @@ class Deck {
             }
         }
         Deck(std::vector<Card> cards) : cards(cards) {}
+        size_t getNumCards() {return cards.size();}
         std::vector<Card> getCards() {return cards;}
         Card top_card() {return cards.back();}
         Card deal_card() {

@@ -39,8 +39,9 @@ enum class Rank : int {
 struct Card {
     Suit suit;
     Rank rank;
-    Card(int u) : suit(Suit(u%4)), rank(Rank(u/4)) {}
-    Card(Suit suit, Rank rank) : suit(suit), rank(rank) {}
+    constexpr Card() : Card(0) {}
+    constexpr Card(int u) : suit(Suit(u%4)), rank(Rank(2+(u/4))) {}
+    constexpr Card(Suit suit, Rank rank) : suit(suit), rank(rank) {}
     std::string to_string() const {
         const auto rank_idx = static_cast<int>(rank);
         const auto suit_idx = static_cast<int>(suit);
@@ -50,5 +51,13 @@ struct Card {
                std::string(SUIT_NAMES[suit_idx]) +
                " .";
     }
+    constexpr int get_num() const {
+        int Ranknum = static_cast<int>(rank)-2;
+        return 4*Ranknum + static_cast<int>(suit);
+    }
+    constexpr bool operator==(const Card& other) const {
+        return suit==other.suit&&rank==other.rank;
+    }
+
 };
 #endif
