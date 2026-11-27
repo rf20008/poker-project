@@ -11,8 +11,8 @@ inline constexpr std::string_view SUIT_NAMES[4] = {
 inline constexpr std::string_view RANK_NAMES[15] = {
     "-", "-", "TWO", "THREE", "FOUR", "FIVE", "SIX", "SEVEN", "EIGHT", "NINE", "TEN", "JACK", "QUEEN", "KING", "ACE"
 };
-inline constexpr NUM_RANKS = 13;
-inline constexpr NUM_SUITS = 4;
+inline constexpr int NUM_RANKS = 13;
+inline constexpr int NUM_SUITS = 4;
 enum class Suit : int{
     CLUB = 0,
     DIAMOND = 1,
@@ -39,6 +39,7 @@ enum class Rank : int {
 struct Card {
     Suit suit;
     Rank rank;
+    Card(int u) : suit(Suit(u%4)), rank(Rank(u/4)) {}
     Card(Suit suit, Rank rank) : suit(suit), rank(rank) {}
     std::string to_string() const {
         const auto rank_idx = static_cast<int>(rank);
