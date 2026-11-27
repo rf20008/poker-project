@@ -14,8 +14,12 @@ $(INDICATORS_HEADER):
 	git clone --depth 1 https://github.com/p-ranav/indicators.git $(INDICATORS_DIR)
 
 count_hands: count_hands.cpp | $(INDICATORS_HEADER)
-	$(CXX) $(CXXFLAGS) count_hands.cpp -o poker_sim
-	./poker_sim
+	$(CXX) $(CXXFLAGS) count_hands.cpp -o count_hands
+	./count_hands
+
+count_community_hands: count_community_hands.cpp | $(INDICATORS_HEADER)
+	$(CXX) $(CXXFLAGS) count_community_hands.cpp -o count_community_hands
+	./count_community_hands
 
 clean:
 	rm -f poker_sim
