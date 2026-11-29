@@ -12,28 +12,35 @@ Keep track of these statistics: num_wins, num_ties, num_losses
 Once done, print num_wins, num_ties, num_losses, and S
 Repeat for all hands you want to do
 '''
-from Card import Card, Suit, Rank
-import Deck
-import Hand
+
 import random
+from Card import Card, Suit, Rank
+from Deck import Deck
+from Hand import Hand
 import get_best_hand
 
 S = 20000
 num_wins = 0
 num_ties = 0
 num_losses = 0
-deck = Deck()
+deck = Deck() # Create Deck
 
+# Create player's cards. Handpicked by me
 p1_cards = Hand([Card(Suit.SPADE, Rank.ACE), Card(Suit.CLUB, Rank.KING)])
 p2_cards = Hand([Card(Suit.HEART, Rank.JACK), Card(Suit.DIAMOND, Rank.JACK)])
 
+# Remove each player's cards
 deck.remove_hand(p1_cards)
 deck.remove_hand(p2_cards)
 
+# Check which hand is best given 5 random cards from the deck.
+# Repeated S times
 for i in range(S):
     community_cards = random.sample(deck.cards, 5)
+
     p1_best_hand = get_best_hand(community_cards, p1_cards)
     p2_best_hand = get_best_hand(community_cards, p2_cards)
+
     if p1_best_hand > p2_best_hand:
         num_wins += 1
     elif p2_best_hand > p1_best_hand:

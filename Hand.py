@@ -4,7 +4,7 @@ By @ay136416
 Written on November 6, 2026
 """
 
-from card import Card, Rank
+from Card import Card, Rank
 import collections
 
 HAND_SIZE = 5

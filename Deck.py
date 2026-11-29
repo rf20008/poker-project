@@ -3,9 +3,9 @@ Written by @ay136416
 On November 6, 2026"""
 
 
-import hand
-import card
-from card import Card, Suit
+import Hand
+from Card import Card, Suit, Rank
+
 
 from typing import Iterable
 import itertools
@@ -13,10 +13,10 @@ import random
 
 class Deck:
     cards: list[Card]
-    def __init__(self):
+    def __init__(self) -> None:
         self.cards = []
-        for suit in card.Suit:
-            for rank in card.Rank:
+        for suit in Suit:
+            for rank in Rank:
                 self.cards.append(Card(suit=suit, rank=rank))
     def deal_cards(self)-> Card:
         return self.cards.pop()
