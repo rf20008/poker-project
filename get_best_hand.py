@@ -23,6 +23,3 @@ def get_best_value_hand(
             best_hand = test_hand
             best_hand_value = hand_val
     return best_hand
-
-
-
