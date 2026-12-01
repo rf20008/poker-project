@@ -23,7 +23,10 @@ class Deck:
     
     def remove_hand(self, hand: Hand):
         for card in hand.cards:
-            self.cards.remove(card)
+            try:
+                self.cards.remove(card)
+            except ValueError as err:
+                raise ValueError(f"Card {card.__repr__()} not in deck {self.cards}") from err
     
     def set_cards(self, new_cards: list[Card]):
         self.cards = new_cards

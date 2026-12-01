@@ -1,1 +1,2 @@
-poker_cpp/third_party/indicators
+poker-cpp/third_party/**
+poker-cpp/third_party/indicators

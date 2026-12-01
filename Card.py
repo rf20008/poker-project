@@ -32,11 +32,16 @@ class Card:
     def __init__(self, suit: Suit, rank: Rank):
         self.suit = suit
         self.rank = rank
-    
+    def __eq__(self, other: "Card"):
+        if not isinstance(other, type(self)):
+            return False
+        return self.suit ==other.suit and self.rank==other.rank
     # You can add methods here as needed
     def __str__(self) -> str:
         '''outputs the Card'''
         return f'This is a {self.rank.name} of {self.suit.name}'
+    def __repr__(self) -> str:
+        return f"Card(suit=Suit.{self.suit.name}, rank=Rank.{self.rank.name})"
 if __name__ == "__main__":
     four_c = Card(Suit.CLUB, Rank.FOUR)
     print(four_c)
