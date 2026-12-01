@@ -18,7 +18,7 @@ from Card import Card, Suit, Rank
 from Deck import Deck
 from Hand import Hand
 from get_best_hand import get_best_value_hand
-import tqdm
+# import tqdm
 
 S = 20000
 num_wins = 0
@@ -36,7 +36,7 @@ deck.remove_hand(p2_cards)
 
 # Check which hand is best given 5 random cards from the deck.
 # Repeated S times
-for i in tqdm.tqdm(range(S)):
+for i in (range(S)):
     community_cards = random.sample(deck.cards, 5)
 
     p1_best_hand = get_best_value_hand(community_cards, p1_cards)
