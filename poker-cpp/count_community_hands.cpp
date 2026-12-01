@@ -41,7 +41,6 @@ std::map<std::string_view, ll> count_hands(Deck deck, int community_size=7, int 
         std::size_t done = i;
         if (done % batch_size == 0 || done == num_hands) {
             double pct = (static_cast<double>(done) / static_cast<double>(num_hands)) * 100.0;
-            //cout<<pct<<endl;
             std::ostringstream oss;
             oss << std::fixed << std::setprecision(2) << pct;
 
@@ -51,7 +50,7 @@ std::map<std::string_view, ll> count_hands(Deck deck, int community_size=7, int 
                     pct_str + "% ("+std::to_string(done) + " / " + std::to_string(num_hands) + " hands)"
                 }
             );
-            handBar.set_progress(pct);
+            handBar.set_progress(done);
         }
        
     }

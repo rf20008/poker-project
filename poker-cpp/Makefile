@@ -23,3 +23,5 @@ count_community_hands: count_community_hands.cpp | $(INDICATORS_HEADER)
 
 clean:
 	rm -f poker_sim
+	rm -f count_hands
+	rm -f count_community_hands
