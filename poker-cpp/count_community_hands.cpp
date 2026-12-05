@@ -14,7 +14,7 @@
 
 using namespace std;
 using ll=long long;
-const size_t batch_size = 1000;
+const size_t batch_size = 1024;
 constexpr double NEG_INF = -std::numeric_limits<double>::infinity();
 
 std::map<std::string_view, ll> count_hands(Deck deck, int community_size=7, int hand_size=5) {
@@ -47,7 +47,7 @@ std::map<std::string_view, ll> count_hands(Deck deck, int community_size=7, int 
             std::string pct_str = oss.str(); // "3.14"
             handBar.set_option(
                 indicators::option::PostfixText{
-                    pct_str + "% ("+std::to_string(done) + " / " + std::to_string(num_hands) + " hands)"
+                    pct_str + "% ("+std::to_string(done) + " / " + std::to_string(num_hands) + " community cards)"
                 }
             );
             handBar.set_progress(done);

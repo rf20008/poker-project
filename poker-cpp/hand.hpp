@@ -79,7 +79,7 @@ struct Hand {
                     case Rank::THREE: has_three=true; break;
                     case Rank::FOUR: has_four=true; break;
                     case Rank::FIVE: has_five = true; break;
-                    default: continue;
+                    default: break;
                 }
             }
             return has_ace&&has_two&&has_three&&has_four&&has_five;

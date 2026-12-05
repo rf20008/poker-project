@@ -53,7 +53,7 @@ std::map<std::string_view, ll> count_hands(Deck deck, int hand_size = 5) {
         HandRank hr = hand.getHandRank();
         ++hand_counter[hr.hand_name];
         // update progress bar
-        std::size_t done = i + 1;
+        std::size_t done = i;
         if (done % batch_size == 0 || done == num_hands) {
             //double pct = (static_cast<double>(done) / static_cast<double>(num_hands)) * 100.0;
             //cout<<pct<<endl;

@@ -1,7 +1,7 @@
-import card
-import deck
+import Card as card
+import Deck as deck
 import get_best_hand
-import hand
+import Hand as hand
 
 import tqdm
 

@@ -15,11 +15,16 @@ $(INDICATORS_HEADER):
 
 count_hands: count_hands.cpp | $(INDICATORS_HEADER)
 	$(CXX) $(CXXFLAGS) count_hands.cpp -o count_hands
-	./count_hands
 
 count_community_hands: count_community_hands.cpp | $(INDICATORS_HEADER)
 	$(CXX) $(CXXFLAGS) count_community_hands.cpp -o count_community_hands
+run: run-hands
+run-hands: count_hands
+	./count_hands
+
+run-community: count_community_hands
 	./count_community_hands
+
 
 clean:
 	rm -f poker_sim
